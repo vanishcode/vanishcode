@@ -2,233 +2,168 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ------------------------------------------------------------------ *
- * Drake "vue" theme (github.com/liangjingkanji/DrakeTyporaTheme)
- * Light = the authentic Drake vue palette; dark = a faithful adaptation.
- * ------------------------------------------------------------------ */
-:root {
-  --bg: #ffffff;
-  --bg-panel: #ffffff;
-  --text: #304455;        /* drake --text-color */
-  --title: #273849;       /* drake --title-color */
-  --muted: #6b7a85;       /* drake blurred slate */
-  --accent: #31a062;      /* drake --drake-accent (vue green) */
-  --accent-strong: #2a8b54;
-  --highlight: #d63200;   /* drake --drake-highlight (inline code red) */
-  --border: #dfe2e5;      /* drake --table-border-color */
-  --code-bg: #f8f8f8;     /* drake --code-block-bg-color */
-  --code-text: #525252;   /* drake --code-block-color */
-  --quote-bar: #ff6666;   /* drake --blockquote-border-color (#f66) */
-  --quote-bg: #f8f8f8;
-  --shadow: 0 1px 2px rgba(48, 68, 85, 0.06);
+@layer base {
+  :root {
+    --bg: #fbfcfd;
+    --bg-panel: #fff;
+    --bg-subtle: #f1f4f7;
+    --text: #404b59;
+    --title: #17202e;
+    --muted: #5f6d7e;
+    --accent: #047857;
+    --accent-strong: #035c46;
+    --brand: #048761;
+    --on-brand: #fff;
+    --highlight: #b03a25;
+    --border: #dfe5e9;
+    --code-bg: var(--bg-panel);
+    --shadow: 0 3px 10px rgb(20 40 60 / 3%);
+  }
+
+  .dark {
+    --bg: #101419;
+    --bg-panel: #181e25;
+    --bg-subtle: #202831;
+    --text: #c5cdd7;
+    --title: #edf2f7;
+    --muted: #9eacbc;
+    --accent: #57d9af;
+    --accent-strong: #86ebc9;
+    --brand: #57d9af;
+    --on-brand: #102720;
+    --highlight: #ff9f8c;
+    --border: #2c3540;
+    --code-bg: #151b22;
+    --shadow: none;
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  :target {
+    scroll-margin-top: 2rem;
+  }
+
+  h1, h2, h3 {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
 }
 
-.dark {
-  --bg: #16191c;
-  --bg-panel: #1b1f24;
-  --text: #c4cfd8;
-  --title: #dde6ee;
-  --muted: #8a96a0;
-  --accent: #42b883;      /* brighter vue green for dark bg */
-  --accent-strong: #5fce9b;
-  --highlight: #ff7b5e;
-  --border: #2b3137;
-  --code-bg: #1f242a;
-  --code-text: #aab4bd;
-  --quote-bar: #ff6b6b;
-  --quote-bg: #1f242a;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+@layer components {
+  .site-width {
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
+  }
+
+  .section-heading {
+    @apply flex items-center gap-2.5 text-xl font-bold text-title;
+  }
+
+  .project {
+    @apply relative flex flex-col overflow-hidden rounded-2xl border border-line bg-panel p-5 lg:p-6;
+    container-type: inline-size;
+    box-shadow: var(--shadow);
+  }
+
+  .project-art {
+    @apply pointer-events-none absolute right-0 top-1/2 aspect-square w-2/5 max-w-[190px] -translate-y-1/2 bg-contain bg-no-repeat;
+  }
+
+  .project-heading {
+    width: 65%;
+  }
+
+  .project-description {
+    width: 64%;
+    margin: 1.125rem 0 0.25rem;
+    text-wrap: balance;
+  }
+
+  .project-links {
+    @apply -mb-2 mt-auto flex items-center gap-6 pt-2 text-sm font-medium;
+  }
+
+  .project-links a {
+    @apply inline-flex items-center gap-1.5 py-2 underline-offset-4 hover:underline;
+  }
+
+  .post-title {
+    @apply text-[15px] font-medium text-title group-hover:text-accent sm:text-base;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  @container (max-width: 380px) {
+    .project-art {
+      width: clamp(94px, 36cqi, 116px);
+      top: 0;
+      right: 2px;
+      transform: none;
+    }
+
+    .project-heading {
+      width: 69%;
+      min-height: 72px;
+    }
+
+    .project-description {
+      width: 100%;
+      margin-top: 1rem;
+    }
+  }
 }
 
-body {
-  background: var(--bg);
-  color: var(--text);
+/* Keep typography and the rest of the site on one palette in both themes. */
+.prose {
+  --tw-prose-body: var(--text);
+  --tw-prose-headings: var(--title);
+  --tw-prose-lead: var(--text);
+  --tw-prose-bold: var(--title);
+  --tw-prose-links: var(--accent);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--accent);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--text);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--highlight);
+  --tw-prose-kbd: var(--text);
+  --tw-prose-pre-bg: var(--code-bg);
+  --tw-prose-pre-code: var(--text);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
 }
 
-a {
-  color: var(--accent);
-  text-decoration: none;
+/* Shiki supplies both token colours in the static HTML. */
+code[data-theme] span {
+  color: var(--shiki-light, inherit);
 }
 
-a:hover {
-  color: var(--accent-strong);
+.dark code[data-theme] span {
+  color: var(--shiki-dark, inherit);
 }
 
-h1, h2, h3, h4, h5, h6 {
-  color: var(--title);
-}
-
-.card {
-  border: 1px solid var(--border);
-  background: var(--bg-panel);
-  box-shadow: var(--shadow);
-  border-radius: 2px;
-  padding: 24px 28px;
-}
-
-.divider {
-  border-top: 1px solid var(--border);
-}
-
-.muted {
-  color: var(--muted);
-}
-
-/* ----------------- prose (rendered MDX) — Drake vue treatment ----------------- */
-.prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)):hover {
-  color: var(--accent-strong);
-  text-decoration: underline;
-}
-
-.prose :where(h1, h2, h3, h4, h5, h6):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  color: var(--title);
-}
-
-/* drake centres top-level headings (its signature resume/title look) */
-.prose :where(h1):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  text-align: center;
-}
-
-.prose :where(strong):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  color: var(--title);
-  font-weight: 700;
-}
-
-/* inline code — red on light grey, no border (drake #write code) */
-.prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  color: var(--highlight);
-  background: var(--code-bg);
-  border: none;
-  padding: 3px 5px;
-  border-radius: 2px;
-  font-weight: 400;
-}
-
-.prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *))::before,
-.prose :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *))::after {
-  content: "";
-}
-
-/* code block (drake .md-fences) */
-.prose :where(pre):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  background: var(--code-bg);
-  color: var(--code-text);
-  border: none;
-  border-radius: 2px;
-}
-
-.prose :where(pre code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  background: transparent;
-  border: none;
-  padding: 0;
-}
-
-/* blockquote — coloured left bar + tinted panel (drake) */
-.prose :where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  border-left: 4px solid var(--quote-bar);
-  background: var(--quote-bg);
-  color: var(--text);
-  padding: 10px 16px;
-  border-radius: 2px;
-  font-style: normal;
-  font-weight: 400;
-}
-
-.prose :where(blockquote p:first-of-type):not(:where([class~="not-prose"], [class~="not-prose"] *))::before,
-.prose :where(blockquote p:last-of-type):not(:where([class~="not-prose"], [class~="not-prose"] *))::after {
-  content: "";
-}
-
-/* horizontal rule — solid title-coloured divider (drake) */
-.prose :where(hr):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  border-top: 2px solid var(--title);
-}
-
-/* tables (drake) */
-.prose :where(thead):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  background: var(--code-bg);
-  border-bottom-color: var(--border);
-}
-
-.prose :where(thead th):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  color: var(--title);
-}
-
-.prose :where(th, td):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  border: 1px solid var(--border);
-  padding: 6px 13px;
-}
-
-.prose :where(tbody tr:nth-child(2n)):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  background: var(--code-bg);
-}
-
-/* highlight / mark — pill outline (drake) */
-.prose :where(mark):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  background: transparent;
-  color: var(--highlight);
-  border: 1px solid var(--highlight);
-  padding: 0.1rem 0.5rem;
-  border-radius: 2rem;
-}
-
-/* kbd (drake) */
-.prose :where(kbd):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  border: 1px solid var(--muted);
-  background: transparent;
-  color: var(--text);
-  padding: 0.3em 0.4em;
-  border-radius: 0.4em;
-  box-shadow: 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.3);
-}
-
-/* rehype-pretty-code: dual-theme syntax highlighting (keepBackground:false,
-   so the pre's --code-bg shows through and tokens only carry colour) */
-code[data-theme*=" "],
-code[data-theme*=" "] span {
-  color: var(--shiki-light);
-  background-color: var(--shiki-light-bg);
-}
-
-.dark code[data-theme*=" "],
-.dark code[data-theme*=" "] span {
-  color: var(--shiki-dark);
-  background-color: var(--shiki-dark-bg);
-}
-
-.prose :where(code[data-line-numbers]):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+code[data-line-numbers] {
   counter-reset: line;
 }
 
-.prose :where(code[data-line-numbers] > [data-line]):not(:where([class~="not-prose"], [class~="not-prose"] *))::before {
+code[data-line-numbers] > [data-line]::before {
   counter-increment: line;
   content: counter(line);
   display: inline-block;
-  width: 1.5rem;
+  width: 3ch;
   margin-right: 1rem;
   text-align: right;
   color: var(--muted);
 }
 
-.prose :where(figure[data-rehype-pretty-code-figure]):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  margin: 0;
-}
-
-.prose :where(figcaption[data-rehype-pretty-code-title]):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  background: var(--code-bg);
-  border: 1px solid var(--border);
-  border-bottom: none;
-  padding: 6px 12px;
-  font-size: 0.85em;
+figcaption[data-rehype-pretty-code-title] {
+  margin-bottom: 0.5rem;
   color: var(--muted);
-}
-
-.prose :where(code[data-line]):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  display: block;
-  padding: 0 1rem;
 }

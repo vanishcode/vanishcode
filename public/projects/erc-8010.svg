@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none">
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#36edb1" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#4adbb0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x2=".85" y2="1">
+      <stop stop-color="#d9fff7"/>
+      <stop offset=".52" stop-color="#8cf4d3"/>
+      <stop offset="1" stop-color="#11b789"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#82efd2"/>
+      <stop offset=".48" stop-color="#22b78a"/>
+      <stop offset=".52" stop-color="#008a66"/>
+      <stop offset="1" stop-color="#67e5c7"/>
+    </linearGradient>
+    <linearGradient id="jade" x1="1" y1="0" x2="0" y2="1">
+      <stop stop-color="#1edc9f"/>
+      <stop offset="1" stop-color="#008364"/>
+    </linearGradient>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r=".9" fill="#16ac89"/>
+    </pattern>
+  </defs>
+  <circle cx="110" cy="110" r="110" fill="url(#glow)"/>
+  <circle cx="110" cy="110" r="98" fill="url(#dots)" opacity=".26"/>
+  <g stroke="#0caf86" stroke-linejoin="round">
+    <path d="M27 144l83-48 83 48-83 48zM110 19v179M58 56v95m104-95v95" stroke-dasharray="3 4" opacity=".45"/>
+    <path d="M37 78v22l46 26m48 1 51-30V73M72 177l-25 14M149 177l23 13" opacity=".55"/>
+    <g fill="#83f3d7">
+      <circle cx="37" cy="78" r="3"/>
+      <circle cx="182" cy="73" r="3"/>
+      <circle cx="47" cy="191" r="2.5"/>
+      <circle cx="172" cy="190" r="2.5"/>
+    </g>
+    <path d="M44 139v10q0 4 5 7l55 31q6 3 12 0l55-31q5-3 5-7v-10Z" fill="url(#edge)" stroke-opacity=".7"/>
+    <path d="M49 132l55-31q6-3 12 0l55 31q10 6 0 12l-55 31q-6 3-12 0l-55-31q-10-6 0-12Z" fill="url(#glass)" stroke="#51d8b5"/>
+    <path d="M50 140l54 31q6 3 12 0l54-31M110 177v10" stroke="#ecfffa" stroke-width="1.5" opacity=".85"/>
+    <path d="M60 138l50-28 50 28-50 28Z" fill="#36d6a6" fill-opacity=".22" stroke="#eafffa"/>
+  </g>
+  <ellipse cx="110" cy="140" rx="23" ry="9" fill="#048e68" opacity=".16"/>
+  <g stroke-linejoin="round">
+    <path d="M110 21 68 90l42 25 42-25Z" fill="url(#glass)" stroke="#37c49a"/>
+    <path d="M110 21v94l42-25Z" fill="url(#jade)"/>
+    <path d="M68 90l42-19 42 19-42 25Z" fill="#078e72" opacity=".54"/>
+    <path d="M110 71v44l42-25Z" fill="#00634e" opacity=".7"/>
+    <path d="M68 99l42 57 42-57-42 25Z" fill="url(#glass)" stroke="#36bd98"/>
+    <path d="M110 124v32l42-57Z" fill="url(#jade)"/>
+    <path d="M110 24v47L69 90m41 64v-30L70 100" stroke="#d5fff6" opacity=".8"/>
+  </g>
+  <path d="M59 34v10m-5-5h10m99 2v14m-7-7h14M19 118v8m-4-4h8" stroke="#19be91" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

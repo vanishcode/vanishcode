@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react"
 
-export function CurrentYear() {
-  const [year, setYear] = useState(2026)
+export function CurrentYear({ initialYear }: { initialYear: number }) {
+  const [year, setYear] = useState(initialYear)
 
   useEffect(() => {
     setYear(new Date().getFullYear())

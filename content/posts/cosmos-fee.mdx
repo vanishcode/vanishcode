@@ -8,55 +8,116 @@ date: 2024-05-23
 https://github.com/chainapsis/keplr-wallet
 https://chrome.google.com/webstore/detail/dmkamcknogkgcdfhhbddcghachkejeap
 
-# 手续费
-## Fee
-### 公式
+## 手续费
+### Fee
+#### 公式
 fee = gasPrice * gasAmount  例如：
 - 0.002585 = 0.03 * 86142
 - 66263 * 1.3 = 86142
 
-![1280X1280](https://github.com/vanishcode/Blog/assets/20496444/fcef851c-0bb3-4a39-9170-29f70b0f7cda)
+<Image
+  src="https://github.com/vanishcode/Blog/assets/20496444/fcef851c-0bb3-4a39-9170-29f70b0f7cda"
+  alt="Keplr 的 ATOM 手续费档位、Gas Amount 和单价计算"
+  width={1280}
+  height={505}
+  priority
+/>
 
-## Gas Price
-### 默认值
+### Gas Price
+#### 默认值
 有最小兜底，以及每条链都配置了默认的 gas price 值（注意这里并不是最小单位）
-![1280X1280 (1)](https://github.com/vanishcode/Blog/assets/20496444/e1aaff00-75e1-4a1d-b4a1-13a231e0cc3f)
-### 代码
+
+<Image
+  src="https://github.com/vanishcode/Blog/assets/20496444/e1aaff00-75e1-4a1d-b4a1-13a231e0cc3f"
+  alt="默认 Gas Price 档位为 0.01、0.025 和 0.04"
+  width={756}
+  height={424}
+/>
+
+#### 代码
 https://github.com/chainapsis/keplr-wallet/blob/c3ca3a8f29d3a04c334b3d4b696b8c7ed1a48806/packages/extension/src/config.ts#L1180
-### 远端配置
+#### 远端配置
 都在这个仓库里
 举例：https://github.com/chainapsis/keplr-chain-registry/blob/main/cosmos/injective.json
 
-![a580fda2-e838-4a38-b4b9-de0248eea6d9](https://github.com/vanishcode/Blog/assets/20496444/63b5475e-cf92-402c-b6b9-754fd127c890)
-![a580fda2-e838-4a38-b4b9-de0248eea6d9](https://github.com/vanishcode/Blog/assets/20496444/d0084883-c2a5-4a92-8746-94f91e67b6fb)
+<Image
+  src="https://github.com/vanishcode/Blog/assets/20496444/63b5475e-cf92-402c-b6b9-754fd127c890"
+  alt="Axelar 的 AXL 手续费代币与 gasPriceStep 配置"
+  width={610}
+  height={554}
+/>
 
+<Image
+  src="https://github.com/vanishcode/Blog/assets/20496444/d0084883-c2a5-4a92-8746-94f91e67b6fb"
+  alt="AXL 的低、中、高档 Gas Price 分别为 0.007、0.007 和 0.01"
+  width={610}
+  height={554}
+/>
 
-## Gas Amount
-### 值设置
+### Gas Amount
+#### 值设置
 可以是数量或者倍数，有默认值，填完发送地址和额度显示预估值
-![1f320bc9-a366-46ba-a360-95b1fab93d86](https://github.com/vanishcode/Blog/assets/20496444/2fce2de4-50c4-4761-b1cb-01a7eba85bb6)
-![fa744436-f956-467e-a917-debf747c161d](https://github.com/vanishcode/Blog/assets/20496444/79e9e57f-d3ee-4a56-9d26-9e919daaa45f)
+
+<Image
+  src="https://github.com/vanishcode/Blog/assets/20496444/2fce2de4-50c4-4761-b1cb-01a7eba85bb6"
+  alt="关闭自动估算后手动填写 Gas Amount"
+  width={666}
+  height={400}
+/>
+
+<Image
+  src="https://github.com/vanishcode/Blog/assets/20496444/79e9e57f-d3ee-4a56-9d26-9e919daaa45f"
+  alt="开启自动估算后将 Gas Adjustment 设为 1.3"
+  width={678}
+  height={400}
+/>
 
 代码中有些地方也设置了默认值，不同链不一样。接口有问题的时候会用默认值。（但是这些默认配置也会更新，根据 github 上配的 chain info，更新频率很低）
 
-![9c3e0b76-c1f5-4776-95e4-6b7e3fa7d3b1](https://github.com/vanishcode/Blog/assets/20496444/9341e600-f4ee-4a44-b329-ed0a055a7274)
+<Image
+  src="https://github.com/vanishcode/Blog/assets/20496444/9341e600-f4ee-4a44-b329-ed0a055a7274"
+  alt="Evmos、Planq 和 Osmosis 的转账及领取奖励默认 Gas 值"
+  width={1280}
+  height={1059}
+/>
 
-### 放大倍数
+#### 放大倍数
 Gas Adjustment 代码中默认设置 1.3
 
-![feb7a7e5-8474-47f2-98bf-63ff7d48f415](https://github.com/vanishcode/Blog/assets/20496444/9f4670dd-4476-4d96-9f3c-f015184d435c)
+<Image
+  src="https://github.com/vanishcode/Blog/assets/20496444/9f4670dd-4476-4d96-9f3c-f015184d435c"
+  alt="Gas Adjustment 的初始值为 1.3"
+  width={1280}
+  height={156}
+/>
 
-![8f26c1bf-1ddb-48d0-9f0b-e6325a3f5e17](https://github.com/vanishcode/Blog/assets/20496444/4335e920-d8cd-48e5-913d-176c66f377ff)
+<Image
+  src="https://github.com/vanishcode/Blog/assets/20496444/4335e920-d8cd-48e5-913d-176c66f377ff"
+  alt="使用 Math.floor 对 Gas Adjustment 与实际 Gas 用量的乘积向下取整"
+  width={1280}
+  height={108}
+/>
 
 **注意 ⚠️ 这里的值是预执行返回的 gas amount 然后乘这个 1.3 系数（因为可能有小数，因此要取整，如 2.25 要等于 2.3，不能取 2.2，会不够）**
-![e6a4f9df-46bf-4c57-97aa-6ab7275ad5a2](https://github.com/vanishcode/Blog/assets/20496444/fbc4d952-2208-4003-9496-23d8116801bd)
+
+<Image
+  src="https://github.com/vanishcode/Blog/assets/20496444/fbc4d952-2208-4003-9496-23d8116801bd"
+  alt="预估的 86142 除以预执行的 66263，结果约为 1.3"
+  width={1280}
+  height={432}
+/>
 
 但是，这个放大值只允许在 0 和 2 之间
 
-![bd1b77cd-b206-4bab-b33e-701367a86aa5](https://github.com/vanishcode/Blog/assets/20496444/b009ac91-04d3-4f71-805d-e0ff9092471b)
+<Image
+  src="https://github.com/vanishcode/Blog/assets/20496444/b009ac91-04d3-4f71-805d-e0ff9092471b"
+  alt="限制 Gas Adjustment 的取值范围为 0 到 2"
+  width={1030}
+  height={258}
+/>
 
-# 预估
-## 预执行交易数据格式
+## 预估
+### 预执行交易数据格式
 并不需要签名，将交易信息传过来，签名部分搞一个空的参数即可
 https://github.com/chainapsis/keplr-wallet/blob/244dc1930ae92ff5afcc0a7f079d35a0c774af6a/packages/stores/src/account/cosmos.ts#L711
 ```js
@@ -96,7 +157,7 @@ https://github.com/chainapsis/keplr-wallet/blob/244dc1930ae92ff5afcc0a7f079d35a0
 }).finish();
 ```
 
-## 预执行交易数据组装
+### 预执行交易数据组装
 ```js
 // 质押
 messages: [
@@ -134,7 +195,7 @@ messages: [
 
 **其他消息类型类似，通过对应的消息类型编码为 uint8array 格式。如：https://github.com/osmosis-labs/osmosis-frontend/blob/8d636982aeaf50593cd97f6c37c916062dbd0cde/packages/proto-codecs/src/codegen/osmosis/poolmanager/v1beta1/tx.amino.ts**
 
-## 插件钱包 API 与手续费预估
+### 插件钱包 API 与手续费预估
 
 而普通的 JSON / amino 格式，除非知道特定的消息的结构，也就是 encode 的对象，才能转换为 uint8 格式，因此，市面上绝大多数钱包，对于调用 signAmino 方法的交易，直接使用 JSON 数据里的手续费，不做校验和替换
 - signAmino 签名 JSON 格式交易数据：使用较少，是历史遗留方法，目前 osmosis 官方 DApp 在用，但是他们会用自己的费用数据（设置 preferNoSetFee）所以并不需要预估
@@ -143,7 +204,7 @@ messages: [
 关于格式转换可以从此 pr 入手了解： 
 https://github.com/okx/js-wallet-sdk/pull/96
 
-## 接口调用
+### 接口调用
 带假 signatures 的交易的 base64 格式串：
 ```js
 const result = await simpleFetch<any>(

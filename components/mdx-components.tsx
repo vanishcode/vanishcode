@@ -1,8 +1,9 @@
-import Image from "next/image"
-import { useMDXComponent } from "next-contentlayer/hooks"
+import NextImage, { type ImageProps } from "next/image"
+import { getMDXComponent } from "next-contentlayer/hooks"
 
 const components = {
-  Image,
+  // MDX's development runtime inspects propTypes, which a client component proxy disallows.
+  Image: ({ alt, ...props }: ImageProps) => <NextImage {...props} alt={alt} unoptimized />,
 }
 
 interface MdxProps {
@@ -10,7 +11,11 @@ interface MdxProps {
 }
 
 export function Mdx({ code }: MdxProps) {
-  const Component = useMDXComponent(code)
+  const Component = getMDXComponent(code)
 
-  return <Component components={components} />
+  return (
+    <div className="prose max-w-none">
+      <Component components={components} />
+    </div>
+  )
 }

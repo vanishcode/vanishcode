@@ -13,43 +13,29 @@ const computedFields = {
   },
 }
 
+const commonFields = {
+  title: { type: "string", required: true },
+  description: { type: "string" },
+}
+
 export const Page = defineDocumentType(() => ({
   name: "Page",
-  filePathPattern: `pages/**/*.mdx`,
+  filePathPattern: "pages/**/*.mdx",
   contentType: "mdx",
   fields: {
-    title: {
-      type: "string",
-      required: true,
-    },
-    description: {
-      type: "string",
-    },
-    noindex: {
-      type: "boolean",
-      required: false,
-      default: false,
-    },
+    ...commonFields,
+    noindex: { type: "boolean", default: false },
   },
   computedFields,
 }))
 
 export const Post = defineDocumentType(() => ({
   name: "Post",
-  filePathPattern: `posts/**/*.mdx`,
+  filePathPattern: "posts/**/*.mdx",
   contentType: "mdx",
   fields: {
-    title: {
-      type: "string",
-      required: true,
-    },
-    description: {
-      type: "string",
-    },
-    date: {
-      type: "date",
-      required: true,
-    },
+    ...commonFields,
+    date: { type: "date", required: true },
   },
   computedFields,
 }))
@@ -57,8 +43,8 @@ export const Post = defineDocumentType(() => ({
 /** @type {import('rehype-pretty-code').Options} */
 const rehypePrettyCodeOptions = {
   theme: {
-    light: "github-light",
-    dark: "github-dark",
+    light: "github-light-default",
+    dark: "github-dark-default",
   },
   keepBackground: false,
 }

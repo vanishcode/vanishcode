@@ -1,62 +1,16 @@
-import { notFound } from "next/navigation"
-import { Metadata } from "next"
 import { allPages } from "contentlayer/generated"
-
 import { Mdx } from "@/components/mdx-components"
+import { createContentRoute, type ContentProps } from "@/lib/content"
 
-interface PageProps {
-  params: {
-    slug: string[]
-  }
-}
+const { getDocument, generateMetadata, generateStaticParams } = createContentRoute(allPages)
+export { generateMetadata, generateStaticParams }
 
-async function getPageFromParams(params: PageProps["params"]) {
-  const slug = params?.slug?.join("/")
-  const page = allPages.find((page) => page.slugAsParams === slug)
-
-  if (!page) {
-    null
-  }
-
-  return page
-}
-
-export async function generateMetadata({
-  params,
-}: PageProps): Promise<Metadata> {
-  const page = await getPageFromParams(params)
-
-  if (!page) {
-    return {}
-  }
-
-  return {
-    title: page.title,
-    description: page.description,
-    ...(page.noindex
-      ? { robots: { index: false, follow: false, nocache: true } }
-      : {}),
-  }
-}
-
-export async function generateStaticParams(): Promise<PageProps["params"][]> {
-  return allPages.map((page) => ({
-    slug: page.slugAsParams.split("/"),
-  }))
-}
-
-export default async function PagePage({ params }: PageProps) {
-  const page = await getPageFromParams(params)
-
-  if (!page) {
-    notFound()
-  }
+export default function Page(props: ContentProps) {
+  const page = getDocument(props)
 
   return (
-    <article className="card">
-      <div className="prose dark:prose-invert max-w-none">
-        <Mdx code={page.body.code} />
-      </div>
+    <article className="mx-auto max-w-4xl">
+      <Mdx code={page.body.code} />
     </article>
   )
 }
